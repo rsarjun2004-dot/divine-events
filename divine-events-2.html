@@ -514,17 +514,17 @@ footer{background:#060606;padding:60px 50px 30px;border-top:1px solid #1a1a1a}
     <div class="hero-sub-row">
       <p class="hero-sub">From luxury weddings to electric DJ nights — we craft moments that become memories forever.</p>
       <div class="hero-actions">
-        <button class="btn-glow primary">Book Your Event</button>
-        <button class="btn-glow outline">View Portfolio</button>
+        <button class="btn-glow primary"><a href="#contact">Book Your Event Now</a></button>
+        <button class="btn-glow primary"><a href="#gallery">View Portfolio</a></button>
       </div>
     </div>
     <div class="hero-stats-bar">
       <div class="hero-stat">
-        <div class="hero-stat-num"><span>100</span>+</div>
+        <div class="hero-stat-num"><span>500</span>+</div>
         <div class="hero-stat-label">Events Produced</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-num"><span>3</span>+</div>
+        <div class="hero-stat-num"><span>8</span>+</div>
         <div class="hero-stat-label">Years of Excellence</div>
       </div>
       <div class="hero-stat">
@@ -867,7 +867,7 @@ footer{background:#060606;padding:60px 50px 30px;border-top:1px solid #1a1a1a}
     <!-- CARD 3 -->
     <div class="experience-card">
       <div class="experience-image">
-        <img src="college.jpeg" alt="College Events">
+        <img src="college1.jpeg" alt="College Events">
       </div>
 
       <div class="experience-content">
@@ -880,7 +880,21 @@ footer{background:#060606;padding:60px 50px 30px;border-top:1px solid #1a1a1a}
         </p>
       </div>
     </div>
+div class="experience-card">
+      <div class="experience-image">
+        <img src="divine events.jpeg" alt="College Events">
+      </div>
 
+      <div class="experience-content">
+        <h3>OUR STYLE!</h3>
+        <p>
+          High-energy  with professional sound systems,
+          LED stages, crowd management, and live performances and Many more!.
+        
+
+        </p>
+      </div>
+    </div>
   </div>
 
 </section>
@@ -947,19 +961,57 @@ footer{background:#060606;padding:60px 50px 30px;border-top:1px solid #1a1a1a}
         <a href="https://wa.me/916374569697" class="wa-btn">💬 WhatsApp Us Now</a>
       </div>
       <div class="rr">
-        <div class="ct-form">
-          <div class="f-row">
-            <div class="f-grp"><label class="f-lbl">Your Name</label><input class="f-inp" placeholder="Full Name" type="text"></div>
-            <div class="f-grp"><label class="f-lbl">Phone</label><input class="f-inp" placeholder="+91 00000 00000" type="tel"></div>
-          </div>
-          <div class="f-grp"><label class="f-lbl">Email</label><input class="f-inp" placeholder="your@email.com" type="email"></div>
-          <div class="f-row">
-            <div class="f-grp"><label class="f-lbl">Event Type</label><input class="f-inp" placeholder="Wedding, DJ Night…" type="text"></div>
-            <div class="f-grp"><label class="f-lbl">Event Date</label><input class="f-inp" type="date"></div>
-          </div>
-          <div class="f-grp"><label class="f-lbl">Tell Us About Your Event</label><textarea class="f-ta" placeholder="Describe your vision, guests, special requirements…"></textarea></div>
-          <button class="btn-glow primary" style="padding:16px;font-size:14px;cursor:none;border-radius:12px">Send Enquiry →</button>
-        </div>
+  <div class="ct-form">
+
+    <div class="f-row">
+      <div class="f-grp">
+        <label class="f-lbl">Your Name</label>
+        <input id="name" class="f-inp" placeholder="Full Name" type="text">
+      </div>
+
+      <div class="f-grp">
+        <label class="f-lbl">Phone</label>
+        <input id="phone" class="f-inp" placeholder="+91 00000 00000" type="tel">
+      </div>
+    </div>
+
+    <div class="f-grp">
+      <label class="f-lbl">Email</label>
+      <input id="email" class="f-inp" placeholder="your@email.com" type="email">
+    </div>
+
+    <div class="f-row">
+
+      <div class="f-grp">
+        <label class="f-lbl">Event Type</label>
+        <input id="eventType" class="f-inp" placeholder="Wedding, DJ Night…" type="text">
+      </div>
+
+      <div class="f-grp">
+        <label class="f-lbl">Event Date</label>
+        <input id="eventDate" class="f-inp" type="date">
+      </div>
+
+    </div>
+
+    <div class="f-grp">
+      <label class="f-lbl">Tell Us About Your Event</label>
+
+      <textarea id="message" class="f-ta"
+      placeholder="Describe your vision, guests, special requirements…"></textarea>
+    </div>
+
+    <button onclick="sendToWhatsApp()"
+    class="btn-glow primary"
+    style="padding:16px;font-size:14px;border-radius:12px;cursor:pointer;">
+
+      Send Enquiry →
+
+    </button>
+
+  </div>
+</div>
+ </div>
       </div>
     </div>
   </div>
@@ -1133,6 +1185,73 @@ window.addEventListener('scroll',()=>{
   const cont=h.querySelector('.hero-content')
   if(cont){cont.style.transform=`translateY(${s*.35}px)`;cont.style.opacity=1-s/(window.innerHeight*.7)}
 })
+<script>
+function sendToWhatsApp() {
+
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+  let email = document.getElementById("email").value;
+  let eventType = document.getElementById("eventType").value;
+  let eventDate = document.getElementById("eventDate").value;
+  let message = document.getElementById("message").value;
+
+  let whatsappMessage =
+`🎉 *New Event Enquiry - Divine Events* 🎉
+
+👤 Name: ${name}
+📞 Phone: ${phone}
+📧 Email: ${email}
+
+🎊 Event Type: ${eventType}
+📅 Event Date: ${eventDate}
+
+📝 Event Details:
+${message}`;
+
+  let whatsappURL = `https://wa.me/916374569697?text=${encodeURIComponent(whatsappMessage)}`;
+
+  window.open(whatsappURL, "_blank");
+}
+ 
+</script>
+<script>
+
+function sendToWhatsApp() {
+
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+  let email = document.getElementById("email").value;
+  let eventType = document.getElementById("eventType").value;
+  let eventDate = document.getElementById("eventDate").value;
+  let message = document.getElementById("message").value;
+
+  if(name === "" || phone === "") {
+    alert("Please fill required fields");
+    return;
+  }
+
+  let whatsappMessage =
+`✨ DIVINE EVENTS ENQUIRY ✨
+
+👤 Name: ${name}
+
+📞 Phone: ${phone}
+
+📧 Email: ${email}
+
+🎉 Event Type: ${eventType}
+
+📅 Event Date: ${eventDate}
+
+📝 Event Details:
+${message}`;
+
+  let whatsappURL =
+`https://wa.me/916374569697?text=${encodeURIComponent(whatsappMessage)}`;
+
+  window.open(whatsappURL, "_blank");
+}
+
 </script>
 </body>
 </html>
